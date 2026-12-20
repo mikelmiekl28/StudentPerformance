@@ -1,20 +1,20 @@
-# EduMetric — Student Performance Lab
+# GRADE//SHIFT — Laboratorium Performa Siswa
 
-Aplikasi Flask untuk membandingkan Regresi Linier dan Random Forest pada dataset Student Performance.
+Aplikasi Flask untuk membandingkan Regresi Linier dan Random Forest dalam memprediksi nilai akhir Matematika dan Bahasa Portugis. Seluruh antarmuka menggunakan Bahasa Indonesia.
 
 ## Menjalankan di Windows
 1. Ekstrak ZIP ini.
-2. Pastikan Python 3.11 atau lebih baru terpasang dan masuk PATH.
-3. Klik dua kali `run.bat`. Script akan mendeteksi Python yang tersedia (Python Launcher `py` atau `python`).
-4. Tunggu instalasi library selesai, lalu buka `http://127.0.0.1:5000`.
-5. Klik tombol analisis. Dataset bawaan sudah disertakan di folder `data/`, jadi tidak perlu upload ulang.
+2. Pastikan Python 3.11 atau lebih baru terpasang dan tersedia di PATH.
+3. Jalankan `run.bat`.
+4. Setelah server berjalan, buka browser secara manual ke `http://127.0.0.1:5000`.
+5. Klik tombol **Jalankan Analisis**. Dataset sudah tersedia di folder `data`, jadi tidak perlu mengunggah CSV.
 
-Jika ingin memakai dataset lain, pilih kedua file CSV (Matematika dan Bahasa Portugis) pada halaman aplikasi. Format CSV menggunakan pemisah titik koma.
+## Cara sistem menentukan kesimpulan
+Python menjalankan Rule-Based Decision System setelah evaluasi model selesai. Model dibandingkan untuk setiap skenario dan mata pelajaran dengan aturan: R² tertinggi menjadi prioritas; jika sama, RMSE terendah digunakan; jika masih sama, MAE terendah digunakan. Kesimpulan ditampilkan di bagian paling bawah halaman.
 
-## Deploy ke hosting (contoh Render)
+## Deploy ke hosting
 - Build Command: `pip install -r requirements.txt`
 - Start Command: `gunicorn app:app`
-- Tambahkan `gunicorn` ke `requirements.txt` (sudah disertakan).
-- Dataset bawaan ikut ter-deploy di folder `data/`.
+- Dataset bawaan berada di folder `data`.
 
-Catatan: proses Grid Search Random Forest cukup berat dan bisa memerlukan beberapa menit atau melebihi batas resource hosting gratis.
+Catatan: proses pencarian parameter Random Forest dapat memerlukan beberapa menit dan mungkin melebihi batas sumber daya hosting gratis.

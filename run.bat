@@ -1,9 +1,9 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title EduMetric - Student Performance Lab
+title EduMetric - Laboratorium Performa Siswa
 echo ================================================
-echo       EDUMETRIC - STUDENT PERFORMANCE LAB
+echo       EDUMETRIC - LABORATORIUM PERFORMA SISWA
 echo ================================================
 echo.
 
@@ -45,14 +45,14 @@ echo Python terdeteksi:
 %PYTHON_CMD% %PYTHON_ARGS% --version
 echo.
 
-echo [1/3] Membuat virtual environment...
+echo [1/3] Membuat lingkungan virtual...
 if not exist ".venv\Scripts\python.exe" (
     %PYTHON_CMD% %PYTHON_ARGS% -m venv .venv
     if errorlevel 1 goto :failed
 )
 
 echo.
-echo [2/3] Memasang library yang dibutuhkan.
+echo [2/3] Memasang pustaka yang dibutuhkan.
 echo Proses pertama kali bisa memerlukan beberapa menit.
 ".venv\Scripts\python.exe" -m pip install --upgrade pip
 if errorlevel 1 goto :failed
